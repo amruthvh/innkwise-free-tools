@@ -186,8 +186,8 @@ export function AiHookGeneratorPage() {
         <div className="relative mx-auto grid max-w-7xl gap-10 px-5 py-16 sm:px-8 sm:py-24 lg:grid-cols-[0.82fr_1.18fr] lg:items-start lg:gap-16">
           <div className="lg:sticky lg:top-8">
             <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[var(--ik-volt)]">Free creator tool · No signup</p>
-            <h1 className="mt-6 max-w-3xl text-4xl font-black leading-[1.02] tracking-[-0.06em] sm:text-6xl lg:text-7xl">Generate hooks that make people stop scrolling.</h1>
-            <p className="mt-6 max-w-xl text-lg leading-8 text-[var(--ik-dim)]">Turn one topic into 10 distinct opening ideas for YouTube, Shorts, Instagram Reels and TikTok—built for curiosity, clarity and honest retention.</p>
+            <h1 className="mt-6 max-w-3xl text-4xl font-black leading-[1.02] tracking-[-0.06em] sm:text-6xl lg:text-7xl">Free AI hook generator for videos people keep watching.</h1>
+            <p className="mt-6 max-w-xl text-lg leading-8 text-[var(--ik-dim)]">Turn one topic into 10 distinct hooks for YouTube videos, YouTube Shorts, Instagram Reels and TikTok—built for curiosity, clarity and honest retention.</p>
             <div className="mt-8 flex flex-wrap gap-x-6 gap-y-3 text-sm text-[var(--ik-dim)]">
               {["10 diverse hooks", "Copy-ready", "Powered by Innkwise"].map((item) => <span key={item} className="flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-[var(--ik-volt)]" />{item}</span>)}
             </div>

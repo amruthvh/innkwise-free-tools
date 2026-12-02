@@ -8,7 +8,14 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: { default: "Free AI Hook Generator | Innkwise", template: "%s | Innkwise" },
   description: "Generate compelling video hooks for YouTube, Shorts, Instagram Reels and TikTok.",
-  icons: [{ rel: "icon", url: "/favicon.svg", type: "image/svg+xml" }]
+  applicationName: "Innkwise Free Tools",
+  category: "Content creation",
+  creator: "Innkwise",
+  publisher: "Innkwise",
+  icons: [{ rel: "icon", url: "/favicon.svg", type: "image/svg+xml" }],
+  verification: process.env.GOOGLE_SITE_VERIFICATION
+    ? { google: process.env.GOOGLE_SITE_VERIFICATION }
+    : undefined
 };
 
 export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#07070a" };

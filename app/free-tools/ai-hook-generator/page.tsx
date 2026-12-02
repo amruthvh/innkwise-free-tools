@@ -6,7 +6,15 @@ const canonicalUrl = `${siteUrl}/free-tools/ai-hook-generator`;
 
 export const metadata: Metadata = {
   title: { absolute: "Free AI Hook Generator for YouTube, Shorts & Reels | Innkwise" },
-  description: "Generate 10 compelling video hooks for YouTube, Shorts, Instagram Reels and TikTok. Free and no signup required.",
+  description: "Use Innkwise's free AI hook generator to create 10 video hooks for YouTube, YouTube Shorts, Instagram Reels and TikTok. No signup required.",
+  keywords: [
+    "free hook generator",
+    "AI hook generator",
+    "YouTube hook generator",
+    "Instagram hook generator",
+    "video hook generator",
+    "Innkwise free hook generator"
+  ],
   alternates: { canonical: canonicalUrl },
   robots: { index: true, follow: true },
   openGraph: {
@@ -21,13 +29,33 @@ export const metadata: Metadata = {
 
 const structuredData = {
   "@context": "https://schema.org",
-  "@type": "WebApplication",
-  name: "Innkwise Free AI Hook Generator",
-  url: canonicalUrl,
-  applicationCategory: "BusinessApplication",
-  operatingSystem: "Web",
-  offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
-  description: metadata.description
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": `${siteUrl}/#organization`,
+      name: "Innkwise",
+      url: "https://innkwise.com"
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${siteUrl}/#website`,
+      name: "Innkwise Free Tools",
+      url: siteUrl,
+      publisher: { "@id": `${siteUrl}/#organization` }
+    },
+    {
+      "@type": "WebApplication",
+      "@id": `${canonicalUrl}#application`,
+      name: "Innkwise Free AI Hook Generator",
+      url: canonicalUrl,
+      applicationCategory: "BusinessApplication",
+      operatingSystem: "Web",
+      isAccessibleForFree: true,
+      offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+      publisher: { "@id": `${siteUrl}/#organization` },
+      description: metadata.description
+    }
+  ]
 };
 
 export default function Page() {

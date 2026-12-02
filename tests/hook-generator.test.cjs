@@ -54,3 +54,19 @@ test("Vercel deploys the repository root as Next.js and routes the homepage", ()
   assert.equal(config.redirects[0].destination, "/free-tools/ai-hook-generator");
   assert.equal(config.functions["app/api/hooks/route.ts"].maxDuration, 60);
 });
+
+test("public hook generator remains crawlable and relevant to its primary search intent", () => {
+  const page = readFileSync(path.join(root, "app/free-tools/ai-hook-generator/page.tsx"), "utf8");
+  const client = readFileSync(path.join(root, "components/ai-hook-generator-page.tsx"), "utf8");
+  const robots = readFileSync(path.join(root, "app/robots.ts"), "utf8");
+  const sitemap = readFileSync(path.join(root, "app/sitemap.ts"), "utf8");
+
+  assert.match(page, /Free AI Hook Generator for YouTube/);
+  assert.match(page, /alternates:\s*\{ canonical: canonicalUrl \}/);
+  assert.match(page, /robots:\s*\{ index: true, follow: true \}/);
+  assert.match(page, /"@type": "WebApplication"/);
+  assert.match(client, /<h1[^>]*>Free AI hook generator/);
+  assert.match(robots, /allow: "\/"/);
+  assert.match(robots, /sitemap\.xml/);
+  assert.match(sitemap, /free-tools\/ai-hook-generator/);
+});
