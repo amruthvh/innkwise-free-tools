@@ -1,0 +1,18 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "nextjs",
+  "installCommand": "npm install",
+  "buildCommand": "npm run build",
+  "redirects": [
+    {
+      "source": "/",
+      "destination": "/free-tools/ai-hook-generator",
+      "permanent": false
+    }
+  ],
+  "functions": {
+    "app/api/hooks/route.ts": {
+      "maxDuration": 60
+    }
+  }
+}

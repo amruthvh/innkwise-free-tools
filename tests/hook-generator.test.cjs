@@ -36,3 +36,12 @@ test("repository excludes local and Vercel secrets", () => {
   assert.match(ignore, /^\.env\.local$/m);
   assert.match(ignore, /^\.vercel\/$/m);
 });
+
+test("Vercel deploys the repository root as Next.js and routes the homepage", () => {
+  const config = JSON.parse(readFileSync(path.join(root, "vercel.json"), "utf8"));
+  assert.equal(config.framework, "nextjs");
+  assert.equal(config.buildCommand, "npm run build");
+  assert.equal(config.redirects[0].source, "/");
+  assert.equal(config.redirects[0].destination, "/free-tools/ai-hook-generator");
+  assert.equal(config.functions["app/api/hooks/route.ts"].maxDuration, 60);
+});

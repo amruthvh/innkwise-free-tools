@@ -20,6 +20,8 @@ Standalone, Vercel-ready home for the Innkwise AI Hook Generator.
 
 Import `amruthvh/innkwise-free-tools` as a new Vercel project. The repository root is the application root; no Root Directory override is required.
 
+In **Settings → Build and Deployment**, keep **Root Directory** at `./` and **Output Directory** empty. The committed `vercel.json` pins the Next.js framework, install command, build command, homepage redirect, and API duration.
+
 Configure these variables before deploying:
 
 | Variable | Scope | Required |
