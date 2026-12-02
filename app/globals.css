@@ -1,0 +1,37 @@
+@import url("https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&family=Unbounded:wght@700;800;900&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  --ik-void: #07070a;
+  --ik-ink: #0e0e13;
+  --ik-ink-raised: #15151d;
+  --ik-line: rgba(240, 236, 228, 0.13);
+  --ik-bone: #f0ece4;
+  --ik-dim: rgba(240, 236, 228, 0.58);
+  --ik-volt: #d4ff00;
+  --ik-hot: #ff2e63;
+  --ik-font-display: "Unbounded", ui-sans-serif, sans-serif;
+  --ik-font-body: "Space Grotesk", ui-sans-serif, sans-serif;
+  --ik-font-mono: "Geist Mono", ui-monospace, monospace;
+}
+
+html { scroll-behavior: smooth; }
+html, body { margin: 0; min-height: 100%; background: var(--ik-void); color: var(--ik-bone); font-family: var(--ik-font-body); }
+* { box-sizing: border-box; }
+*:focus-visible { outline: 2px solid var(--ik-hot); outline-offset: 2px; }
+*::selection { background: var(--ik-hot); color: var(--ik-bone); }
+a { color: inherit; text-decoration: none; }
+h1, h2, h3 { font-family: var(--ik-font-display); letter-spacing: -0.045em; text-wrap: balance; }
+button, input, textarea, select, summary, a { transition: color 180ms ease, border-color 180ms ease, background-color 180ms ease, transform 180ms ease, box-shadow 180ms ease; }
+button:not(:disabled):hover { transform: translateY(-1px); }
+button:not(:disabled):active { transform: translateY(0) scale(0.99); }
+input:focus, textarea:focus, select:focus { border-color: var(--ik-hot); box-shadow: 0 0 0 3px rgba(255, 46, 99, 0.18); outline: none; }
+.font-mono { font-family: var(--ik-font-mono); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
