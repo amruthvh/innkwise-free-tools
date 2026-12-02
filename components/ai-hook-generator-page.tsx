@@ -18,7 +18,12 @@ import {
   type GeneratedHook
 } from "@/lib/hook-generator";
 
-const INNKWISE_APP_URL = process.env.NEXT_PUBLIC_INNKWISE_APP_URL?.replace(/\/$/, "") || "https://app.innkwise.com";
+const INNKWISE_APP_URL = "https://app.innkwise.com";
+
+function buildInnkwiseAuthHref(source: string) {
+  const returnTo = `/dashboard?source=${source}`;
+  return `${INNKWISE_APP_URL}/auth?mode=signup&returnTo=${encodeURIComponent(returnTo)}`;
+}
 
 type FormState = {
   topic: string;
@@ -147,21 +152,20 @@ export function AiHookGeneratorPage() {
     window.localStorage.setItem(FREE_HOOK_CONTEXT_KEY, JSON.stringify({ ...form, selectedHook: hook, createdAt: Date.now() }));
   };
 
-  const continueToInnkwise = (action: "continue" | "script") => {
+  const prepareInnkwiseHandoff = (action: "continue" | "script") => {
     const hook = selectedHook ?? hooks[0];
     if (!hook) return;
     preserveContext();
     capture("innkwise_cta_clicked", { platform: form.platform, selected_hook_category: hook.type, cta: action });
-    const returnTo = "/dashboard?source=ai-hook-generator";
     capture("signup_started", { source: "ai_hook_generator", platform: form.platform });
-    window.location.assign(`${INNKWISE_APP_URL}/auth?mode=signup&returnTo=${encodeURIComponent(returnTo)}`);
   };
 
-  const tryInnkwise = () => {
+  const trackTryInnkwise = () => {
     capture("try_innkwise_reminder_clicked");
-    const returnTo = "/dashboard?source=ai-hook-generator-reminder";
-    window.location.assign(`${INNKWISE_APP_URL}/auth?mode=signup&returnTo=${encodeURIComponent(returnTo)}`);
   };
+
+  const hookHandoffHref = buildInnkwiseAuthHref("ai-hook-generator");
+  const reminderHref = buildInnkwiseAuthHref("ai-hook-generator-reminder");
 
   return (
     <main className="ik-free-tool min-h-screen overflow-hidden bg-[var(--ik-void)] text-[var(--ik-bone)]">
@@ -171,9 +175,9 @@ export function AiHookGeneratorPage() {
             <BrandLockup compact />
             <span className="font-semibold tracking-[-0.03em]">Innkwise</span>
           </Link>
-          <Link href="/auth" className="group inline-flex items-center gap-2 border border-[var(--ik-line)] px-4 py-2 text-sm font-medium text-[var(--ik-dim)] hover:border-[var(--ik-volt)] hover:text-[var(--ik-bone)]">
+          <a href={`${INNKWISE_APP_URL}/auth`} className="group inline-flex items-center gap-2 border border-[var(--ik-line)] px-4 py-2 text-sm font-medium text-[var(--ik-dim)] hover:border-[var(--ik-volt)] hover:text-[var(--ik-bone)]">
             Open Innkwise <ArrowRight className="h-4 w-4 group-hover:translate-x-0.5" />
-          </Link>
+          </a>
         </div>
       </header>
 
@@ -250,8 +254,8 @@ export function AiHookGeneratorPage() {
                     </div>
                     {isSelected ? (
                       <div className="absolute inset-0 z-10 flex flex-col items-stretch justify-center gap-3 bg-[rgba(5,5,8,0.28)] p-5 sm:p-7">
-                        <button type="button" onClick={() => continueToInnkwise("script")} className="flex min-h-14 items-center justify-center gap-3 bg-[var(--ik-volt)] px-5 text-center text-base font-semibold text-[var(--ik-void)] hover:shadow-[4px_4px_0_var(--ik-hot)]">Turn my selected hook into a script <ArrowRight className="h-4 w-4 shrink-0" /></button>
-                        <button type="button" onClick={() => continueToInnkwise("continue")} className="min-h-14 border border-[var(--ik-line)] bg-[rgba(5,5,8,0.88)] px-5 text-base text-[var(--ik-bone)] hover:border-[var(--ik-hot)]">Continue creating with Innkwise →</button>
+                        <a href={hookHandoffHref} onClick={() => prepareInnkwiseHandoff("script")} className="flex min-h-14 items-center justify-center gap-3 bg-[var(--ik-volt)] px-5 text-center text-base font-semibold text-[var(--ik-void)] hover:shadow-[4px_4px_0_var(--ik-hot)]">Turn my selected hook into a script <ArrowRight className="h-4 w-4 shrink-0" /></a>
+                        <a href={hookHandoffHref} onClick={() => prepareInnkwiseHandoff("continue")} className="flex min-h-14 items-center justify-center border border-[var(--ik-line)] bg-[rgba(5,5,8,0.88)] px-5 text-base text-[var(--ik-bone)] hover:border-[var(--ik-hot)]">Continue creating with Innkwise →</a>
                       </div>
                     ) : null}
                   </article>
@@ -262,8 +266,8 @@ export function AiHookGeneratorPage() {
             <div className="mt-10 grid gap-8 border border-[var(--ik-volt)] bg-[var(--ik-void)] p-6 sm:p-8 lg:grid-cols-[1fr_auto] lg:items-center">
               <div><p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[var(--ik-volt)]">Your hook is only the beginning</p><h2 className="mt-3 text-2xl font-black sm:text-3xl">Turn it into an entire content workflow.</h2><p className="mt-3 max-w-2xl text-sm leading-6 text-[var(--ik-dim)]">Research the topic, develop the angle, write the complete script, build a production kit and plan the publishing strategy—all in one Innkwise workspace.</p></div>
               <div className="flex min-w-[260px] flex-col gap-3">
-                <button type="button" onClick={() => continueToInnkwise("script")} className="flex h-12 items-center justify-center gap-2 bg-[var(--ik-volt)] px-5 font-semibold text-[var(--ik-void)] hover:shadow-[4px_4px_0_var(--ik-hot)]">Turn my selected hook into a script <ArrowRight className="h-4 w-4" /></button>
-                <button type="button" onClick={() => continueToInnkwise("continue")} className="h-12 border border-[var(--ik-line)] px-5 text-sm hover:border-[var(--ik-hot)]">Continue creating with Innkwise →</button>
+                <a href={hookHandoffHref} onClick={() => prepareInnkwiseHandoff("script")} className="flex h-12 items-center justify-center gap-2 bg-[var(--ik-volt)] px-5 font-semibold text-[var(--ik-void)] hover:shadow-[4px_4px_0_var(--ik-hot)]">Turn my selected hook into a script <ArrowRight className="h-4 w-4" /></a>
+                <a href={hookHandoffHref} onClick={() => prepareInnkwiseHandoff("continue")} className="flex h-12 items-center justify-center border border-[var(--ik-line)] px-5 text-sm hover:border-[var(--ik-hot)]">Continue creating with Innkwise →</a>
                 {selectedHook ? <p className="text-center text-xs text-[var(--ik-dim)]">Selected: {selectedHook.type}</p> : <p className="text-center text-xs text-[var(--ik-dim)]">Select a hook, or we’ll use the first one.</p>}
               </div>
             </div>
@@ -289,7 +293,7 @@ export function AiHookGeneratorPage() {
           <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[var(--ik-hot)]">Keep creating</p>
           <h2 className="mt-2 pr-8 text-xl font-black">Turn your hooks into complete content.</h2>
           <p className="mt-2 text-sm leading-6 text-[var(--ik-dim)]">Build scripts, research, production kits and publishing plans in one workspace.</p>
-          <button type="button" onClick={tryInnkwise} className="mt-4 flex h-12 w-full items-center justify-center bg-[var(--ik-volt)] px-5 font-semibold text-[var(--ik-void)] hover:shadow-[4px_4px_0_var(--ik-hot)]">Try Innkwise</button>
+          <a href={reminderHref} onClick={trackTryInnkwise} className="mt-4 flex h-12 w-full items-center justify-center bg-[var(--ik-volt)] px-5 font-semibold text-[var(--ik-void)] hover:shadow-[4px_4px_0_var(--ik-hot)]">Try Innkwise</a>
         </aside>
       ) : null}
     </main>

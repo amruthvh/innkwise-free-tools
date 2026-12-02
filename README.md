@@ -28,7 +28,6 @@ Configure these variables before deploying:
 | --- | --- | --- |
 | `GEMINI_API_KEY` | Server-only Vercel Secret | Yes |
 | `NEXT_PUBLIC_SITE_URL` | Production URL, for canonical metadata | Yes |
-| `NEXT_PUBLIC_INNKWISE_APP_URL` | Main Innkwise app URL | Yes |
 
 Use a separate Gemini key for Production and Preview when possible. Never commit `.env.local`.
 

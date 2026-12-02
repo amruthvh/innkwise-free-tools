@@ -31,6 +31,15 @@ test("Try Innkwise reminder repeats without blocking hook generation", () => {
   assert.match(client, /Try Innkwise/);
 });
 
+test("every Innkwise CTA uses a resilient external link", () => {
+  const client = readFileSync(path.join(root, "components/ai-hook-generator-page.tsx"), "utf8");
+  assert.match(client, /const INNKWISE_APP_URL = ["']https:\/\/app\.innkwise\.com["']/);
+  assert.match(client, /href=\{reminderHref\}/);
+  assert.match(client, /href=\{hookHandoffHref\}/);
+  assert.doesNotMatch(client, /<Link href=["']\/auth["']/);
+  assert.doesNotMatch(client, /window\.location\.assign/);
+});
+
 test("repository excludes local and Vercel secrets", () => {
   const ignore = readFileSync(path.join(root, ".gitignore"), "utf8");
   assert.match(ignore, /^\.env\.local$/m);
